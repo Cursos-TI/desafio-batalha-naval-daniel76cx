@@ -76,6 +76,74 @@ int main(int argc, char const *argv[])
         }
         printf("\n");
     }
+    //TODO: movimento dos dois navios o apresentando no terminal
+    //Movimentando o navio horizontal para a direita
+    printf("\nMovimento do Navio Horizontal (movendo para direita):\n");
+    
+    for (int movimento = 0; movimento < 4; movimento++)
+    {
+        //Limpar posições anteriores do navio horizontal
+        for (int linha = 0; linha < 10; linha++)
+        {
+            for (int coluna = 0; coluna < 10; coluna++)
+            {
+                if (tabuleiro[linha][coluna] == 3 && linha == 3)
+                {
+                    tabuleiro[linha][coluna] = 0;
+                }
+            }
+        }
+        
+        //Posicionar navio horizontal na nova posição
+        tabuleiro[3][3 + movimento] = 3;
+        tabuleiro[3][4 + movimento] = 3;
+        tabuleiro[3][5 + movimento] = 3;
+        
+        //Exibir tabuleiro com o navio na nova posição
+        printf("\nPasso %d:\n", movimento + 1);
+        for (int linha = 0; linha < 10; linha++)
+        {
+            for (int coluna = 0; coluna < 10; coluna++)
+            {
+                printf("%d ", tabuleiro[linha][coluna]);
+            }
+            printf("\n");
+        }
+    }
+    
+    //Movimentando o navio vertical para baixo
+    printf("\nMovimento do Navio Vertical (movendo para baixo):\n");
+    
+    for (int movimento = 0; movimento < 3; movimento++)
+    {
+        //Limpar todas as posições do navio vertical
+        for (int linha = 0; linha < 10; linha++)
+        {
+            for (int coluna = 0; coluna < 10; coluna++)
+            {
+                if (tabuleiro[linha][coluna] == 3 && coluna == 6 && linha >= 5)
+                {
+                    tabuleiro[linha][coluna] = 0;
+                }
+            }
+        }
+        
+        //Posicionar navio vertical na nova posição
+        tabuleiro[5 + movimento][6] = 3;
+        tabuleiro[6 + movimento][6] = 3;
+        tabuleiro[7 + movimento][6] = 3;
+        
+        //Exibir tabuleiro com o navio na nova posição
+        printf("\nPasso %d:\n", movimento + 1);
+        for (int linha = 0; linha < 10; linha++)
+        {
+            for (int coluna = 0; coluna < 10; coluna++)
+            {
+                printf("%d ", tabuleiro[linha][coluna]);
+            }
+            printf("\n");
+        }
+    }
+    
     return 0;
-    //Retornando todo movimento dos dois navios o apresentando no terminal
 }
