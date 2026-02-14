@@ -1,0 +1,11 @@
+# Compiled binaries
+batalhanavalnovato
+*.exe
+*.out
+*.o
+
+# Editor files
+*.swp
+*~
+.vscode/
+.idea/
